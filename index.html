@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Accio Work · AI落地</title>
+<meta name="description" content="Accio Work 产品介绍、套餐价格、功能清单与实战案例汇总门户。">
+<style>
+/* ============================================================
+   Design tokens
+   ============================================================ */
+:root{
+  --bg:#FAF9F6;
+  --bg-soft:#F4F2EC;
+  --ink:#0F1215;
+  --ink-2:#2B3038;
+  --muted:#676D79;
+  --line:#E5E1D8;
+  --line-strong:#D6D0C3;
+  --bronze:#A8763E;
+  --bronze-text:#8A5F2C;
+  --bronze-soft:#F0E6D6;
+  --dark:#0E1116;
+  --dark-2:#161A21;
+  --radius:14px;
+  --maxw:1180px;
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font);
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+  font-size:16px;
+}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+::selection{background:var(--bronze-soft);color:var(--ink)}
+
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 32px}
+.narrow{max-width:820px}
+
+/* ============================================================
+   Header
+   ============================================================ */
+.site-header{
+  position:sticky;top:0;z-index:80;
+  background:rgba(250,249,246,.86);
+  backdrop-filter:saturate(180%) blur(14px);
+  -webkit-backdrop-filter:saturate(180%) blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:650;letter-spacing:-.01em;font-size:15.5px}
+.logo-mark{
+  width:26px;height:26px;border-radius:7px;
+  background:linear-gradient(145deg,#1B2028,#0E1116);
+  display:grid;place-items:center;color:#E9DFCB;font-size:12px;font-weight:700;
+  letter-spacing:.02em;
+}
+.nav{display:flex;align-items:center;gap:28px;font-size:14px;color:var(--ink-2)}
+.nav a{position:relative;padding:4px 0;transition:color .2s}
+.nav a::after{
+  content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;
+  background:var(--bronze);transform:scaleX(0);transform-origin:left;
+  transition:transform .3s var(--ease);
+}
+.nav a:hover{color:var(--bronze)}
+.nav a:hover::after{transform:scaleX(1)}
+.nav a.nav-cta{
+  border:1px solid var(--ink);border-radius:99px;padding:7px 18px;
+  font-size:13.5px;font-weight:550;transition:all .25s var(--ease);
+}
+.nav a.nav-cta::after{display:none}
+.nav a.nav-cta:hover{background:var(--ink);color:#fff}
+.menu-btn{display:none;background:none;border:1px solid var(--line-strong);border-radius:8px;
+  width:38px;height:34px;cursor:pointer;color:var(--ink)}
+
+/* ============================================================
+   Hero
+   ============================================================ */
+.hero{
+  background:
+    radial-gradient(900px 460px at 78% -12%,rgba(168,118,62,.22),transparent 62%),
+    radial-gradient(700px 400px at 8% 108%,rgba(60,86,120,.20),transparent 60%),
+    linear-gradient(180deg,#0E1116 0%,#12161C 100%);
+  color:#F2EFE9;position:relative;overflow:hidden;
+}
+.hero::before{
+  content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(circle at 50% 35%,#000 0%,transparent 78%);
+  -webkit-mask-image:radial-gradient(circle at 50% 35%,#000 0%,transparent 78%);
+}
+.hero .wrap{position:relative;z-index:2;padding-top:96px;padding-bottom:88px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;
+  font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:#C9A87C;border:1px solid rgba(201,168,124,.32);
+  padding:6px 14px;border-radius:99px;background:rgba(201,168,124,.07);
+}
+.eyebrow .dot{width:5px;height:5px;border-radius:50%;background:#C9A87C}
+h1.hero-title{
+  font-size:clamp(34px,5.2vw,62px);
+  line-height:1.14;letter-spacing:-.028em;font-weight:640;
+  margin:26px 0 0;max-width:none;
+}
+.hero-title .l1{display:block}
+@media (max-width:860px){.hero-title .l1{display:inline}}
+h1.hero-title em{font-style:normal;color:#C9A87C;white-space:nowrap}
+.hero-sub{
+  margin-top:24px;font-size:clamp(15px,1.5vw,18px);color:#A9AFBA;
+  max-width:52ch;line-height:1.85;
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;
+  padding:12px 24px;border-radius:99px;font-size:14.5px;font-weight:550;
+  transition:all .28s var(--ease);cursor:pointer;border:1px solid transparent;
+}
+.btn-primary{background:#F2EFE9;color:#0E1116}
+.btn-primary:hover{background:#fff;transform:translateY(-1px);box-shadow:0 12px 28px -12px rgba(0,0,0,.55)}
+.btn-ghost{border-color:rgba(242,239,233,.26);color:#E7E3DB}
+.btn-ghost:hover{border-color:rgba(242,239,233,.6);background:rgba(255,255,255,.05)}
+.hero-stats{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:24px;
+  margin-top:72px;padding-top:34px;border-top:1px solid rgba(255,255,255,.1);
+}
+.stat-n{font-size:27px;font-weight:640;letter-spacing:-.02em;color:#F2EFE9}
+.stat-n small{font-size:14px;font-weight:500;color:#C9A87C;margin-left:3px}
+.stat-l{font-size:12.5px;color:#8E96A3;letter-spacing:.04em;margin-top:4px}
+
+/* ============================================================
+   Section shell
+   ============================================================ */
+section.block{padding:86px 0;border-bottom:1px solid var(--line)}
+section.block:last-of-type{border-bottom:none}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin-bottom:44px;flex-wrap:wrap}
+.sec-kicker{
+  font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--bronze-text);
+  font-weight:600;display:flex;align-items:center;gap:10px;
+}
+.sec-kicker::before{content:"";width:22px;height:1px;background:var(--bronze);display:block}
+h2.sec-title{
+  font-size:clamp(25px,3vw,34px);line-height:1.3;letter-spacing:-.022em;
+  font-weight:640;margin-top:14px;
+}
+.sec-desc{color:var(--muted);font-size:15.5px;max-width:44ch;line-height:1.85}
+.sec-link{font-size:14px;color:var(--bronze-text);font-weight:550;white-space:nowrap;
+  display:inline-flex;align-items:center;gap:6px;transition:gap .25s var(--ease)}
+.sec-link:hover{gap:11px}
+
+/* ============================================================
+   Cards / grids
+   ============================================================ */
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+
+.card{
+  display:flex;flex-direction:column;
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:26px 24px 22px;position:relative;overflow:hidden;
+  transition:transform .32s var(--ease),box-shadow .32s var(--ease),border-color .32s;
+  min-height:100%;
+}
+.card::after{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:2px;
+  background:var(--bronze);transform:scaleY(0);transform-origin:top;
+  transition:transform .38s var(--ease);
+}
+.card:hover{transform:translateY(-3px);border-color:var(--line-strong);
+  box-shadow:0 20px 40px -26px rgba(15,18,21,.4)}
+.card:hover::after{transform:scaleY(1)}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.card-tag{
+  font-size:11.5px;letter-spacing:.08em;color:var(--bronze-text);
+  background:var(--bronze-soft);border-radius:5px;padding:3px 8px;font-weight:600;
+}
+.card-idx{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;letter-spacing:.06em}
+.card h3{font-size:17.5px;font-weight:640;letter-spacing:-.014em;line-height:1.45;margin-bottom:9px}
+.card p{font-size:14.2px;color:var(--muted);line-height:1.8;flex:1}
+.card-foot{
+  margin-top:18px;padding-top:14px;border-top:1px dashed var(--line);
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:13px;color:var(--ink-2);
+}
+.card-foot .go{display:inline-flex;align-items:center;gap:6px;color:var(--bronze-text);font-weight:550;
+  transition:gap .25s var(--ease)}
+.card:hover .card-foot .go{gap:10px}
+.card-arrow{transition:transform .3s var(--ease)}
+.card:hover .card-arrow{transform:translateX(3px)}
+
+/* pillars */
+.pillar{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:32px 28px;
+}
+.pillar-n{
+  font-size:12px;letter-spacing:.14em;color:var(--bronze-text);font-weight:600;
+}
+.pillar h3{font-size:20px;font-weight:640;margin:16px 0 12px;letter-spacing:-.018em}
+.pillar p{font-size:14.5px;color:var(--muted);line-height:1.85}
+.pillar ul{margin-top:16px;padding-left:0;list-style:none}
+.pillar li{font-size:13.8px;color:var(--ink-2);padding:7px 0 7px 18px;position:relative;
+  border-bottom:1px solid var(--bg-soft)}
+.pillar li:last-child{border-bottom:none}
+.pillar li::before{content:"";position:absolute;left:0;top:16px;width:5px;height:5px;
+  border-radius:50%;background:var(--bronze)}
+
+/* ============================================================
+   Pricing
+   ============================================================ */
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
+.price-card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:28px 24px;display:flex;flex-direction:column;position:relative;
+  transition:transform .3s var(--ease),box-shadow .3s var(--ease),border-color .3s;
+}
+.price-card:hover{transform:translateY(-3px);box-shadow:0 22px 44px -30px rgba(15,18,21,.45);
+  border-color:var(--line-strong)}
+.price-card.featured{background:var(--dark);color:#F2EFE9;border-color:var(--dark)}
+.price-card.featured .p-plan{color:#F2EFE9}
+.price-card.featured .p-note,.price-card.featured .p-feat li{color:#A9AFBA}
+.price-card.featured .p-feat li{border-color:rgba(255,255,255,.09)}
+.price-card.featured .p-price{color:#fff}
+.price-card.featured .p-feat li span{color:#8B929E}
+.badge-hot{
+  position:absolute;top:-10px;right:20px;background:var(--bronze-text);color:#fff;
+  font-size:11px;letter-spacing:.06em;padding:3px 10px;border-radius:99px;font-weight:600;
+}
+.p-plan{font-size:14px;font-weight:600;letter-spacing:.02em;color:var(--ink)}
+.p-price{font-size:34px;font-weight:650;letter-spacing:-.03em;margin:14px 0 2px;line-height:1.1}
+.p-price small{font-size:13.5px;font-weight:500;color:var(--muted);letter-spacing:0}
+.price-card.featured .p-price small{color:#8E96A3}
+.p-note{font-size:12.5px;color:var(--muted);min-height:20px}
+.p-feat{list-style:none;margin-top:20px;flex:1}
+.p-feat li{font-size:13.4px;color:var(--ink-2);padding:8px 0;border-bottom:1px solid var(--bg-soft);
+  display:flex;justify-content:space-between;gap:10px}
+.p-feat li span{color:var(--muted);font-size:12.8px}
+.p-cta{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);
+  font-size:12.8px;font-weight:550;color:var(--bronze-text);
+  display:flex;justify-content:space-between;align-items:center;letter-spacing:.01em}
+.p-feat{min-height:0}
+.price-card.featured .p-cta{border-color:rgba(255,255,255,.12);color:#C9A87C}
+.price-foot{
+  margin-top:22px;padding:18px 22px;background:var(--bg-soft);border:1px solid var(--line);
+  border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;
+  font-size:13.8px;color:var(--ink-2);
+}
+
+/* ============================================================
+   Timeline / steps
+   ============================================================ */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:8px}
+.step{padding:0 18px 0 0;position:relative}
+.step::before{content:"";position:absolute;top:13px;left:0;right:0;height:1px;background:var(--line)}
+.step:last-child::before{background:linear-gradient(90deg,var(--line),transparent)}
+.step-n{
+  position:relative;z-index:2;width:27px;height:27px;border-radius:50%;background:var(--bg);
+  border:1px solid var(--line-strong);display:grid;place-items:center;
+  font-size:12px;font-weight:600;color:var(--bronze-text);margin-bottom:18px;
+}
+.step h4{font-size:15px;font-weight:640;margin-bottom:7px;letter-spacing:-.01em}
+.step p{font-size:13.2px;color:var(--muted);line-height:1.75;padding-right:6px}
+
+/* ============================================================
+   Footer
+   ============================================================ */
+.site-footer{background:var(--dark);color:#8E96A3;padding:60px 0 34px;font-size:13.8px}
+.site-footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px}
+.f-brand{color:#F2EFE9;font-weight:600;font-size:15px;display:flex;align-items:center;gap:9px;margin-bottom:12px}
+.site-footer p{line-height:1.85;max-width:34ch}
+.f-title{color:#F2EFE9;font-size:13px;font-weight:600;letter-spacing:.05em;margin-bottom:14px}
+.f-list{list-style:none;display:flex;flex-direction:column;gap:9px}
+.f-list a{color:#8E96A3;transition:color .2s}
+.f-list a:hover{color:#C9A87C}
+.f-bottom{
+  max-width:var(--maxw);margin:44px auto 0;padding:22px 32px 0;
+  border-top:1px solid rgba(255,255,255,.09);display:flex;justify-content:space-between;
+  gap:16px;flex-wrap:wrap;font-size:12.5px;color:#6B7280;
+}
+
+/* ============================================================
+   Detail page
+   ============================================================ */
+.detail{padding-top:0}
+.detail-hero{
+  background:linear-gradient(180deg,#0E1116,#141920);color:#F2EFE9;
+  padding:64px 0 56px;position:relative;overflow:hidden;
+}
+.detail-hero::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(700px 320px at 82% -20%,rgba(168,118,62,.24),transparent 62%);
+}
+.detail-hero .wrap{position:relative;z-index:2}
+.crumb{font-size:12.5px;color:#8E96A3;display:flex;align-items:center;gap:8px;margin-bottom:22px;flex-wrap:wrap}
+.crumb a{color:#A9AFBA;transition:color .2s}
+.crumb a:hover{color:#C9A87C}
+.detail-hero h1{
+  font-size:clamp(26px,3.6vw,42px);line-height:1.24;letter-spacing:-.026em;
+  font-weight:640;max-width:24ch;
+}
+.detail-lead{margin-top:20px;font-size:16px;color:#A9AFBA;max-width:60ch;line-height:1.85}
+.detail-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
+.detail-tags span{
+  font-size:12px;color:#C9A87C;border:1px solid rgba(201,168,124,.3);
+  background:rgba(201,168,124,.06);padding:4px 11px;border-radius:99px;
+}
+.detail-body{padding:64px 0 90px}
+.article{max-width:860px}
+.article h2{
+  font-size:21px;font-weight:640;letter-spacing:-.018em;margin:44px 0 14px;
+  padding-left:14px;border-left:2px solid var(--bronze);line-height:1.5;
+}
+.article h2:first-child{margin-top:0}
+.article p{font-size:15.4px;color:var(--ink-2);line-height:1.92;margin-bottom:14px}
+.article ul{margin:6px 0 18px;padding-left:0;list-style:none}
+.article ul li{
+  font-size:15px;color:var(--ink-2);line-height:1.85;padding:9px 0 9px 24px;
+  position:relative;border-bottom:1px solid var(--line);
+}
+.article ul li:last-child{border-bottom:none}
+.article ul li::before{
+  content:"›";position:absolute;left:6px;top:9px;color:var(--bronze);font-weight:700;
+}
+.article blockquote{
+  margin:26px 0;padding:20px 24px;background:var(--bronze-soft);
+  border-radius:12px;font-size:14.6px;color:#5A4A31;line-height:1.85;
+  border-left:2px solid var(--bronze);
+}
+.tbl-wrap{position:relative}
+.tbl-wrap::after{
+  content:"左右滑动查看 →";display:none;position:absolute;right:0;bottom:0;
+  font-size:11px;color:var(--muted);letter-spacing:.02em;
+  background:linear-gradient(90deg,rgba(255,255,255,0),#fff 46%);
+  padding:3px 8px;pointer-events:none;
+}
+.tbl-wrap.is-scroll::after{display:block}
+.article .kv{
+  margin:22px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;
+}
+.article .kv-row{display:flex;border-bottom:1px solid var(--line);font-size:14.2px}
+.article .kv-row:last-child{border-bottom:none}
+.article .kv-k{width:140px;flex:none;padding:12px 18px;background:var(--bg-soft);color:var(--muted);
+  font-size:13px;letter-spacing:.02em}
+.article .kv-v{flex:1;padding:12px 18px;color:var(--ink-2)}
+.article table{width:100%;border-collapse:collapse;margin:18px 0 26px;font-size:14px;background:#fff;
+  border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.article th,.article td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line)}
+.article th{background:var(--bg-soft);font-size:12.8px;font-weight:600;color:var(--ink);
+  letter-spacing:.03em;white-space:nowrap}
+.article td{color:var(--ink-2)}
+.article tr:last-child td{border-bottom:none}
+.article .tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+.detail-nav{
+  max-width:860px;margin-top:56px;padding-top:26px;border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+}
+.detail-nav a{
+  font-size:14px;color:var(--ink-2);display:inline-flex;align-items:center;gap:8px;
+  transition:color .2s,gap .25s var(--ease);
+}
+.detail-nav a:hover{color:var(--bronze);gap:12px}
+.detail-nav .lbl{font-size:11.5px;color:var(--muted);display:block;letter-spacing:.06em;
+  text-transform:uppercase;margin-bottom:2px}
+
+.back-home{
+  display:inline-flex;align-items:center;gap:8px;font-size:13.5px;color:var(--ink-2);
+  border:1px solid var(--line-strong);border-radius:99px;padding:8px 18px;
+  transition:all .25s var(--ease);margin-bottom:26px;
+}
+.back-home:hover{border-color:var(--ink);background:#fff}
+
+/* ============================================================
+   Article rich blocks（指标条 / 阶段流 / 能力卡）
+   ============================================================ */
+.art-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0 8px}
+.art-metrics .m{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 16px 15px}
+.art-metrics .m b{display:block;font-size:19px;font-weight:650;letter-spacing:-.02em;line-height:1.25}
+.art-metrics .m span{display:block;margin-top:7px;font-size:12.2px;color:var(--muted);line-height:1.6}
+
+.art-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0 10px}
+.art-flow .f{background:var(--dark);color:#F2EFE9;border-radius:12px;padding:16px 15px 18px}
+.art-flow .f em{font-style:normal;display:block;font-size:10.5px;letter-spacing:.1em;color:#C9A87C}
+.art-flow .f b{display:block;font-size:14px;font-weight:600;margin:9px 0 7px;line-height:1.4}
+.art-flow .f span{display:block;font-size:12.2px;color:#A2A9B4;line-height:1.65}
+.art-flow .f i{font-style:normal;display:inline-block;margin-top:12px;font-size:11px;
+  color:#C9A87C;border:1px solid rgba(201,168,124,.32);border-radius:99px;padding:2px 9px}
+
+.art-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:20px 0 8px}
+.art-cards .c{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px 8px}
+.art-cards .c-h{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.art-cards .c-h h4{font-size:15.5px;font-weight:640;letter-spacing:-.01em}
+.art-cards .c-h em{font-style:normal;font-size:11px;color:var(--bronze-text);
+  background:var(--bronze-soft);border-radius:5px;padding:2px 8px;white-space:nowrap}
+.art-cards .c p{font-size:12.8px;color:var(--muted);margin-top:6px;line-height:1.7}
+.art-cards .cap{list-style:none;margin:12px 0 0;padding:0}
+.article .art-cards .cap li{
+  border-bottom:1px dashed var(--line);padding:9px 0;font-size:12.8px;
+  color:var(--muted);line-height:1.7;
+}
+.article .art-cards .cap li::before{display:none}
+.article .art-cards .cap li:last-child{border-bottom:none}
+.art-cards .cap li b{display:block;font-size:13.4px;font-weight:600;color:var(--ink);margin-bottom:2px}
+
+@media (max-width:720px){
+  .art-metrics{grid-template-columns:repeat(2,1fr)}
+  .art-flow{grid-template-columns:1fr}
+  .art-cards{grid-template-columns:1fr}
+}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width:1024px){
+  .g4{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(2,1fr)}
+  .price-grid{grid-template-columns:repeat(2,1fr)}
+  .hero-stats{grid-template-columns:repeat(2,1fr);gap:28px 24px}
+  .steps{grid-template-columns:repeat(2,1fr);gap:28px 0}
+  .site-footer .wrap{grid-template-columns:1fr 1fr}
+}
+@media (max-width:720px){
+  .wrap{padding:0 20px}
+  .nav{display:none}
+  .nav.open{
+    display:flex;position:absolute;top:66px;left:0;right:0;
+    flex-direction:column;align-items:flex-start;gap:2px;
+    background:var(--bg);border-bottom:1px solid var(--line);
+    padding:14px 20px 20px;box-shadow:0 18px 30px -24px rgba(0,0,0,.5);
+  }
+  .nav.open a{padding:10px 0;width:100%;border-bottom:1px solid var(--line)}
+  .nav.open .nav-cta{border:none;border-bottom:none;padding:12px 0}
+  .menu-btn{display:block}
+  .g2,.g3,.g4{grid-template-columns:1fr}
+  .price-grid{grid-template-columns:1fr}
+  .hero .wrap{padding-top:64px;padding-bottom:64px}
+  .hero-stats{margin-top:48px;gap:24px}
+  .stat-n{font-size:23px}
+  section.block{padding:60px 0}
+  .sec-head{margin-bottom:32px}
+  .steps{grid-template-columns:1fr;gap:24px}
+  .step{padding-right:0}
+  .step::before{display:none}
+  .site-footer .wrap{grid-template-columns:1fr;gap:28px}
+  .article h2{font-size:19px}
+  .article .tbl-scroll table.wide{min-width:540px}
+  .article .kv-row{flex-direction:column}
+  .article .kv-k{width:100%;padding:10px 16px}
+}
+@media print{
+  .site-header,.hero-actions,.site-footer,.detail-nav,.back-home{display:none}
+  body{background:#fff}
+}
+.jace-wechat{margin-top:20px;padding:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:14px;text-align:center;max-width:310px}.jace-wechat h3{font-size:16px;color:#F2EFE9}.jace-wechat p{font-size:12.5px;margin:8px auto 12px;color:#A9AFBA}.jace-wechat>a{display:flex;align-items:center;flex-direction:column;gap:9px;color:#E5D5BC}.jace-wechat img{width:200px;height:200px;background:#fff;padding:8px;border-radius:10px}.jace-wechat .jace-fallback a{color:#D0AB76;text-decoration:underline}.site-footer .wrap{grid-template-columns:1.1fr .7fr .7fr 1.3fr}@media(max-width:720px){.site-footer .wrap{grid-template-columns:1fr}}
+/* Footer QR: compact preview with accessible enlargement */
+.jace-wechat{margin-top:12px;padding:14px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.12);border-radius:12px;text-align:center;max-width:220px}
+.jace-wechat h3{font-size:14px;color:#F2EFE9;margin:0}
+.jace-wechat p{font-size:12px;margin:5px 0 9px;color:#A9AFBA}
+.jace-wechat .qr-zoom-trigger{display:block;margin:8px auto 0;background:#fff;border:0;border-radius:9px;padding:7px;cursor:zoom-in}
+.jace-wechat .qr-zoom-trigger img{display:block;width:160px;height:160px;object-fit:contain}
+.jace-wechat .qr-hint{color:#C9A87C;font-size:11.5px;margin:9px 0 0}
+.jace-qr-lightbox{position:fixed;inset:0;background:rgba(0,0,0,.76);z-index:10000;padding:24px;display:none;align-items:center;justify-content:center}
+.jace-qr-lightbox.is-open{display:flex}
+.jace-qr-dialog{position:relative;width:min(410px,94vw);background:#15191e;border:1px solid rgba(255,255,255,.2);border-radius:18px;padding:30px 22px 20px;box-shadow:0 28px 80px rgba(0,0,0,.36)}
+.jace-qr-dialog img{display:block;margin:12px auto 14px;width:min(340px,86vw);height:auto;max-height:70vh;object-fit:contain;background:#fff;padding:12px;border-radius:9px}
+.jace-qr-dialog p{color:#F2EFE9;text-align:center;font-size:13px}
+.jace-qr-dialog .qr-close{position:absolute;right:10px;top:7px;border:0;color:white;background:transparent;font-size:28px;cursor:pointer;padding:0 10px}
+.jace-wechat{margin-top:10px}.jace-wechat h3{font-size:15px}</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="#/" class="logo">
+      <span class="logo-mark">A</span>
+      <span>Accio Work · AI落地</span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="#intro">介绍</a>
+      <a href="#features">功能</a>
+      <a href="#pricing">价格</a>
+      <a href="#cases">案例</a>
+      <a href="#start">上手</a>
+      <a class="nav-cta" href="#/item/start-guide">开始使用</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="菜单">☰</button>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <div class="f-brand"><span class="logo-mark">A</span> Accio Work · AI落地</div>
+      <p>把跨境生意里重复、繁琐、需要专业判断的环节，交给能自主执行的智能体团队。</p>
+    </div>
+    <div>
+      <div class="f-title">版块</div>
+      <ul class="f-list">
+        <li><a href="#intro">产品介绍</a></li>
+        <li><a href="#features">功能清单</a></li>
+        <li><a href="#pricing">套餐价格</a></li>
+        <li><a href="#cases">实战案例</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="f-title">官方入口</div>
+      <ul class="f-list" id="footerLinks"></ul>
+    </div>
+    <div>
+      <div class="f-title">联系</div>
+      <div class="jace-wechat" id="wechat-contact">
+  <h3>手机：13418538141</h3>
+  <p>微信号：AAADHHLY</p>
+  <button type="button" class="qr-zoom-trigger" id="qrOpen" aria-label="点击放大微信二维码">
+    <img src="assets/wechat-qr.png" alt="微信二维码" width="160" height="160">
+  </button>
+  <p class="qr-hint">点击二维码放大查看</p>
+  <p class="jace-fallback" style="margin:8px 0 0;font-size:11.5px"><a href="https://u.wechat.com/MHVl7csncUG1xdV-IVCl8CY?s=4" target="_blank" rel="noopener">扫不出来？点这里直接打开</a></p>
+</div>
+<div class="jace-qr-lightbox" id="qrLightbox" role="dialog" aria-modal="true" aria-label="微信二维码放大查看" aria-hidden="true">
+  <div class="jace-qr-dialog">
+    <button type="button" class="qr-close" id="qrClose" aria-label="关闭二维码">×</button>
+    <img src="assets/wechat-qr.png" alt="微信二维码">
+    <p>微信：AAADHHLY · 扫码添加好友</p>
+  </div>
+</div>
+    </div>
+  </div>
+  <div class="f-bottom">
+    <span id="copyright"></span>
+    <span>价格与权益以官方页面为准 · 最近更新 <span id="updated"></span></span>
+  </div>
+</footer>
+
+<script>
+/* ================================================================
+   ① 内容配置区 —— 日常维护只改这里
+   ----------------------------------------------------------------
+   新增一个功能：往 SITE.features 里加一个对象（复制现有一条改字段）
+   新增一个案例：往 SITE.cases 里加一个对象
+   首页卡片、详情页、上/下一项导航都会自动生成，无需改其它代码。
+
+   字段说明：
+     id      : 唯一标识，会出现在链接里  #/item/<id>（别用空格和中文）
+     tag     : 卡片左上角小标签
+     title   : 标题
+     lead    : 详情页导语（一句话）
+     desc    : 首页卡片摘要（2 行内最好看）
+     tags    : 详情页顶部徽标，数组
+     blocks  : 详情正文，数组。支持三种写法：
+               {h:'小标题', p:'段落文字'}
+               {h:'小标题', list:['条目一','条目二']}
+               {h:'小标题', table:{head:['列1','列2'], rows:[['a','b']]}}
+               {h:'小标题', kv:[['名称','内容'],['名称','内容']]}
+               {quote:'引用/提示块'}
+     group   : 归属版块（feature / service / case），一般不用改
+   ================================================================ */
+const SITE = {
+  brand: "Accio Work",
+  siteName: "Accio Work · AI落地",
+  updated: "2026-12-05",
+  hero: {
+    eyebrow: "Accio Work · 跨境生意智能体工作台",
+    title: "<span class=\"l1\">拥有一支能自主做全球生意的</span><em>智能体团队</em>",
+    sub: "Accio Work 把大模型能力放进真实的生意流程里：给指令，它自己拆任务、调工具、查数据、出文件。本页面汇总产品介绍、套餐价格、功能清单与实战案例，点开任意卡片即可查看详情。",
+  },
+  stats: [
+    {n: "100", unit: "+", l: "阿里官方认证技能"},
+    {n: "5", unit: " 类", l: "预置专家角色"},
+    {n: "0", unit: " 门槛", l: "下载即用 · 大白话下指令"},
+    {n: "20", unit: " 余年", l: "阿里 B2B 商业沉淀"}
+  ],
+  pillars: [
+    {
+      n: "01 / 极度简单",
+      title: "不用学提示词，说人话就行",
+      p: "下载即用，不需要配置工作流、不需要写脚本。把要求说清楚——动作、平台、店铺、范围、时间——剩下的交给它自己规划。",
+      list: ["自然语言下指令，自动拆解任务", "内置文件读写、检索、生图、浏览器操作", "产物直接可打开：报告、看板、Excel"]
+    },
+    {
+      n: "02 / 专业性强",
+      title: "长在真实生意流程上的能力",
+      p: "预载数百个阿里官方认证技能，覆盖调研、选品、采购、营销、SEO、店铺运营，不是通用聊天机器人。",
+      list: ["国际站 / 1688 / 多平台店铺经营", "选品调研、竞品分析、市场全景", "发品、素材、广告、询盘接待全链路"]
+    },
+    {
+      n: "03 / 安全可靠",
+      title: "能放权，也收得住",
+      p: "沙箱环境运行，细粒度权限控制，支付等敏感操作强制显式授权，关键动作留痕可追溯。",
+      list: ["沙箱隔离执行，权限按 Agent 分配", "敏感操作必须人工确认", "团队空间与企业记忆可控共享"]
+    }
+  ],
+  features: [],
+  cases: [],
+  /* 套餐：仅企业版（年付），按积分与子账号规模分档 */
+  pricing: {
+    enterprise: [
+      {plan:"入门版", price:"¥20,000", unit:"/ 年", note:"小团队起步，先跑通 1–2 个核心场景",
+       feats:[["积分","35,000 分"],["子账号","5 个"],["适合","3–5 人先用起来"]],
+       cta:"对比全部权益 →"},
+      {plan:"标准版", price:"¥40,000", unit:"/ 年", hot:true, note:"多岗位协同，业务员普遍上手",
+       feats:[["积分","80,000 分"],["子账号","15 个"],["适合","跨部门分工协作"]],
+       cta:"对比全部权益 →"},
+      {plan:"企业级定制版", price:"¥200,000", unit:"/ 年",
+       note:"全团队铺开 + 专属交付：2 次 FDE 驻场",
+       feats:[["积分","400,000 分"],["子账号","50 个"],["适合","集团 / 多店铺矩阵"]],
+       href:"#/item/enterprise-custom-delivery", cta:"查看交付细节 →"}
+    ],
+    packs: [
+      {credits:"20,000 分", price:"¥1099"},
+      {credits:"50,000 分", price:"¥2499"},
+      {credits:"150,000 分", price:"¥6999"}
+    ]
+  },
+  steps: [
+    {t:"下载客户端", d:"官网下载桌面端（macOS 12+ / Windows 10 64 位），也可直接用网页版。"},
+    {t:"登录", d:"邮箱注册，或用阿里国际站账号登录；建议用最新版 Chrome 并设为默认浏览器。"},
+    {t:"选专家 / 装插件", d:"左侧「专家」市场挑选角色；「插件」频道安装后完成账号授权。"},
+    {t:"绑定店铺", d:"在 Accio 打开的 Chrome 窗口完成登录，回到客户端确认状态为「已登录」。"},
+    {t:"下第一个任务", d:"用大白话说清「动作 + 平台 + 店铺 + 范围 + 时间」，或用 / 唤起技能。"}
+  ],
+  officialLinks: [
+    ["产品官网", "https://www.accio-ai.com/work"],
+    ["文档总目录", "https://www.accio-ai.com/work/documents/zh/doc-site-map.html"],
+    ["帮助中心", "https://www.accio-ai.com/work/documents/zh/help-center.html"],
+    ["5 分钟上手", "https://www.accio-ai.com/work/documents/zh/help-quickstart.html"],
+    ["发布说明", "https://www.accio-ai.com/work/documents/zh/changelog.html"]
+  ],
+  contact: [
+    ["手机", "13418538141"],
+    ["微信", "AAADHHLY"]
+  ]
+};
+</script>
+<script>
+/* ================================================================
+   ② 功能清单 SITE.features
+   ================================================================ */
+SITE.features = [
+{
+  id:"agent", tag:"核心", group:"feature",
+  title:"Agent 智能体",
+  desc:"有角色设定、长期记忆和一套工具的「数字员工」，接到目标后自己拆任务、按顺序执行。",
+  lead:"不再是一问一答的聊天窗口，而是一个能自己规划步骤、调用工具、检查结果、交付文件的执行者。",
+  tags:["任务拆解","工具调用","长期记忆"],
+  blocks:[
+    {h:"它和普通 AI 对话有什么不同", p:"普通对话是「你问一句、它答一句」；Agent 拿到的是一个目标，比如「把上周国际站店铺的经营问题梳理成报告」。它会自己判断需要查哪些数据、按什么顺序查、结果够不够，缺什么再补查，最后输出一份能直接发出去的文件。"},
+    {h:"三个关键构成", list:[
+      "角色设定：决定它站在什么位置思考——是店铺运营、采购、设计，还是买家接待。",
+      "长期记忆：记住你的店铺、产品线、客户偏好和历史结论，不用每次重复交代背景。",
+      "工具集：文件读写、网页检索、浏览器操作、图像生成、数据查询、代码执行等，按需调用。"
+    ]},
+    {h:"适合交给它的任务", list:[
+      "需要多步串行完成的流程：调研 → 分析 → 出报告",
+      "需要反复读取同一批数据并产出结构化结果",
+      "周期性重复、规则明确的运营动作"
+    ]},
+    {quote:"给任务时说清五件事，成功率最高：动作 + 平台 + 店铺 + 范围 + 时间。"}
+  ]
+},
+{
+  id:"experts", tag:"角色", group:"feature",
+  title:"专家 Experts",
+  desc:"官方预配置好角色、插件和技能的智能体，开箱即用；也能复制改造，或组队分工。",
+  lead:"不用从空白开始搭。官方把常见岗位已经配好了——电商管家、国际站生意助手、1688 生意助手、采购专家、设计专家等。",
+  tags:["开箱即用","可复制改造","专家团"],
+  blocks:[
+    {h:"预置专家覆盖的岗位", list:[
+      "电商管家：多平台店铺经营、看板、单品诊断、投放复盘",
+      "国际站生意助手：选品、发品、广告、询盘、物流关税、风险防护",
+      "1688 生意助手：货源比价、MOQ 与定制能力比对",
+      "采购专家：寻源、比价、转售利润测算、询盘跟进",
+      "设计专家：电商套图、白底图、场景图、模特图、大促海报"
+    ]},
+    {h:"复制改造", p:"预置专家不是黑盒。可以把它的角色设定、技能组合复制一份，改成贴合自己业务习惯的版本——比如把「国际站生意助手」改成专做某一个品类的运营助手。"},
+    {h:"创建专家团", p:"复杂目标可以拆给多个专家协作：一个负责取数、一个负责分析、一个负责成稿，由总控调度。适合「一次要交付一整套东西」的场景。"}
+  ]
+},
+{
+  id:"skills", tag:"能力", group:"feature",
+  title:"技能 Skills",
+  desc:"把「一件事该怎么做」写成可复用的操作说明，内置 100+ 阿里官方认证技能，也支持自己上传。",
+  lead:"技能是智能体的业务操作说明书。同一个模型，装不装技能，产出的专业度差别很大。",
+  tags:["100+ 官方认证","可自定义","按需启用"],
+  blocks:[
+    {h:"技能解决什么问题", p:"大模型知道「大概该怎么做」，但不知道「你们公司的报表长什么样、字段怎么算、口径是什么」。技能把这些行业惯例和操作细节固化下来，让输出稳定可复现。"},
+    {h:"官方技能覆盖领域", list:[
+      "市场调研与选品：市场全景、蓝海机会、热销爆品洞察",
+      "店铺运营：经营诊断、商品诊断优化、装修、服务评分",
+      "营销与广告：广告分析、关键词助手、品牌数据报告",
+      "商机与客户：RFQ 开发信、买家背调、商机雷达、询盘分析",
+      "合规与风控：侵权风险筛查、违规处罚查询、订单拒付申诉",
+      "交付类：Excel 报表、PPT、PDF 报告、HTML 看板"
+    ]},
+    {h:"使用建议", p:"技能不是装得越多越好。按 Agent 的职责分配，一个角色只装它真正会用到的技能，既能降低成本，也能减少误用。用 / 可以手动唤起指定技能。"}
+  ]
+},
+{
+  id:"plugins", tag:"连接", group:"feature",
+  title:"插件 Plugins",
+  desc:"把「连接器 + 技能 + 执行指令」打包成一键安装的工具箱，完成账号授权即可用。",
+  lead:"插件是比技能更完整的一层封装：它不只告诉智能体怎么做，还替它接上了真实系统的数据通道。",
+  tags:["一键安装","账号授权","真实数据"],
+  blocks:[
+    {h:"插件里装了什么", list:[
+      "连接器：对接真实平台账号（国际站、1688、OKKI、Gmail 等）",
+      "技能：该平台专属的业务流程与判断规则",
+      "执行指令：权限边界、口径约定、常见错误的处理方式"
+    ]},
+    {h:"典型插件", list:[
+      "国际站生意助手：覆盖选品、发品、广告、询盘、物流、风控全链路",
+      "OKKI 系列：CRM 数据查询、客户背调、数据监测、获客触达",
+      "全网商机雷达：社媒采购帖、政府招标、潜客开发与建联文案",
+      "Gmail / Instantly / 八爪鱼：邮件、冷邮件外联、云采集"
+    ]},
+    {h:"授权即用", p:"安装后按提示完成对应账号的登录授权，智能体就能在自己的权限范围内读取和操作数据。授权范围与账号绑定可见，不通过插件推断额外的数据权限。"}
+  ]
+},
+{
+  id:"scheduled", tag:"自动化", group:"feature",
+  title:"定时任务",
+  desc:"到点自己跑：每天早上八点出经营日报、每周一出竞品价格表、每小时盯一次异常。",
+  lead:"把「每天都要做一次」的动作交给它，人只在结果出来时看一眼。",
+  tags:["周期执行","无人值守","结果推送"],
+  blocks:[
+    {h:"怎么配", p:"用自然语言描述清楚四件事：做什么、多久一次、什么时间、结果发到哪里。比如「每天 9:00 汇总前一天店铺询盘，异常项单独标出来」。"},
+    {h:"支持的调度形式", list:[
+      "固定间隔：每 30 分钟、每 2 小时",
+      "每日 / 工作日定时：每天 9:00、周一至周五 18:00",
+      "一次性：指定某个时间点执行",
+      "周期日历：按周、按月"
+    ]},
+    {h:"要知道的运行边界", list:[
+      "客户端关闭时任务不会在后台运行，重新打开后会补跑",
+      "依赖浏览器登录态的任务，登录失效时会停在需要接管的那一步",
+      "定时任务不等于实时推送，结果按任务完成后送达"
+    ]},
+    {quote:"适合定时的：日报周报、竞品价格监控、行业新闻汇总、库存与异常巡检、客户跟进提醒。"}
+  ]
+},
+{
+  id:"tools", tag:"执行", group:"feature",
+  title:"内置工具集",
+  desc:"读文件、写文件、跑命令、查网页、生图、操作浏览器——智能体的「手和眼」。",
+  lead:"能不能真正把事做完，取决于它手上有没有工具。Accio Work 的工具是内置的，不用自己接。",
+  tags:["文件读写","网页检索","浏览器自动化","图像生成"],
+  blocks:[
+    {h:"工具清单", list:[
+      "文件读写：PDF / Word / Excel / CSV / Markdown 的读取、生成与批量处理",
+      "系统命令：在本机执行脚本，做批量转换与数据处理",
+      "网页检索与抓取：公开信息检索、指定页面正文提取",
+      "浏览器自动化：需要登录态的页面操作（需连接 Chrome）",
+      "图像生成与编辑：主图、场景图、模特图、详情页素材",
+      "多 Agent 协作：把子任务分派给专职智能体并行推进"
+    ]},
+    {h:"产物形态", p:"交付的不只是聊天文字。可以是可直接打开的 HTML 报告与交互看板、Excel 素材包与原始数据表、PDF/Word 文档、PPT 演示稿、图片素材。"},
+    {h:"权限与安全", p:"沙箱环境执行，权限按 Agent 粒度分配；涉及支付、发送、发布等敏感操作时必须显式授权，不会自动执行。"}
+  ]
+},
+{
+  id:"connectors", tag:"连接", group:"feature",
+  title:"连接器",
+  desc:"把邮箱、Gmail、社媒、云盘等外部应用接进来，让智能体在你的真实工作环境里干活。",
+  lead:"数据不在一个地方，能力就不完整。连接器负责把散落在各个系统里的入口统一到同一个对话里。",
+  tags:["邮箱","社媒","云文档"],
+  blocks:[
+    {h:"常见连接对象", list:[
+      "邮箱：Gmail、企业邮箱——读信、搜索、起草、发送、监听回复",
+      "社媒：LinkedIn、Instagram、X、Facebook 等账号的发布与数据分析",
+      "文档协作：飞书、Notion、Google Workspace 系列",
+      "电商与 CRM：国际站、1688、OKKI、店铺后台",
+      "采集与自动化：八爪鱼云采集等数据工具"
+    ]},
+    {h:"接入方式", p:"多数连接器是一键 OAuth 授权；部分平台需要在设置里填写 API Key。授权与账号绑定在插件层可见，换账号或失效时会有明确提示。"}
+  ]
+},
+{
+  id:"artifacts", tag:"交付", group:"feature",
+  title:"交付产物",
+  desc:"报告、看板、表格、PPT、图片——直接能用的成品，不是一段需要你再整理的文字。",
+  lead:"判断一个智能体是否真的完成了工作，看它交出来的东西能不能直接用。",
+  tags:["HTML 看板","Excel","PPT","PDF"],
+  blocks:[
+    {h:"常见产物类型", table:{head:["类型","形态","典型用途"],rows:[
+      ["数据看板","单文件 HTML，可交互、可离线打开","经营日报、KPI 监控、指标拆解"],
+      ["报表","Excel 多 Sheet / CSV","客户名单、商品清单、对比表"],
+      ["文档","Word / PDF / Markdown","调研报告、SOP、报价单、PI"],
+      ["演示","PPTX，可编辑","汇报、提案、复盘"],
+      ["图片","主图 / 场景图 / 详情页素材","发品、详情页、广告素材"]
+    ]}},
+    {h:"为什么强调「可直接打开」", p:"单文件 HTML 不需要服务器，双击就能看，也能直接发给客户或同事。Excel 保留原始数据表，方便你二次加工。"},
+    {h:"验收标准", p:"文件真实落盘、路径可访问、内容完整，才算完成。生成过程中的中间脚本和临时数据不属于交付物。"}
+  ]
+},
+{
+  id:"memory", tag:"积累", group:"feature",
+  title:"记忆与知识库",
+  desc:"记住你的店铺、产品线、客户和历史结论，越用越懂你的业务。",
+  lead:"每次都从头交代背景，是最消耗耐心的事。记忆层负责把长期稳定的信息沉淀下来。",
+  tags:["Agent 记忆","企业记忆","知识库"],
+  blocks:[
+    {h:"三层记忆", list:[
+      "Agent 记忆：这个智能体自己的经验与偏好，跟着它走",
+      "企业记忆：整个团队共享的业务事实与口径",
+      "知识库：上传的文档资料，按需检索引用"
+    ]},
+    {h:"知识库怎么用", p:"把产品手册、报价规则、SOP、历史报告上传到知识库，智能体在做任务时会先检索这些资料，再作答。适合把「老师傅的经验」变成团队可复用的资产。"},
+    {h:"注意", p:"导入资料时注意排除工资表、身份证件等敏感文件；知识库的可见范围按空间与权限控制。"}
+  ]
+},
+{
+  id:"workspace", tag:"治理", group:"feature",
+  title:"团队空间与权限",
+  desc:"多人协作时的账号、权限、额度与共享边界，把「个人好用」变成「团队可控」。",
+  lead:"一个人用是效率工具，一个团队用就需要治理：谁能用、能用多少、能看什么。",
+  tags:["子账号","权限粒度","额度管理"],
+  blocks:[
+    {h:"管理维度", list:[
+      "成员与子账号：按人分配席位，企业版支持 5 / 15 / 50 个子账号规模",
+      "权限：按 Agent 分配可用工具与数据范围，敏感操作单独授权",
+      "额度：积分池共享，按成员或任务监控消耗",
+      "共享：企业记忆、知识库、专家配置在团队内复用"
+    ]},
+    {h:"落地建议", p:"先用一个真实场景跑通（比如周报自动化），确认产出可用之后再横向铺开，避免一次性给全员开权限却没人用起来。"}
+  ]
+}
+];
+/* ================================================================
+   ④ 实战案例 SITE.cases
+   —— 以下案例均为实际项目沉淀，涉及店铺与客户的数据已脱敏。
+   ================================================================ */
+SITE.cases = [
+{
+  id:"case-crm", tag:"客户系统", group:"case", url:"https://pengyuanbruce.github.io/crm-test/",
+  title:"自定义 CRM 客户管理系统",
+  desc:"私海、公海、拜访记录与看板四块打通，账号分级授权，替代散落的 Excel 台账。"
+},
+{
+  id:"case-quotation", tag:"报价工具", group:"case", url:"https://pengyuanbruce.github.io/quotation-system/",
+  title:"自定义报价系统",
+  desc:"同一套数据切三张单据：报价单 / 形式发票 / 商业发票，按成本自动定价，实时算出毛利。"
+},
+{
+  id:"case-outreach", tag:"获客", group:"case", url:"https://pengyuanbruce.github.io/accio-outreach-demo/",
+  title:"新老客户外贸业务开发",
+  desc:"新客开发与老客盘活两条线：设定画像与节奏自动采集评分触达；存量名单按 ABC 清洗分级。"
+},
+{
+  id:"case-website", tag:"品牌站", group:"case", url:"https://pengyuanbruce.github.io/VETO/",
+  title:"企业官网自建站",
+  desc:"品牌独立站全程自建：产品系列、工厂能力、认证与询价入口，改版上新不等外包排期。"
+},
+{
+  id:"case-team-dashboard", tag:"数据看板", group:"case", url:"https://pengyuanbruce.github.io/trade-team-dashboard/",
+  title:"外贸业务团队数据看板",
+  desc:"经营概览、业务员完成率、子账号操作与直通车投放同屏，按小组与个人拆解，周会照着看。"
+},
+{
+  id:"case-image-demo", tag:"素材生产", group:"case", url:"https://pengyuanbruce.github.io/accio-work-image-demo/",
+  title:"Accio Work 生图功能演示",
+  desc:"一张白底图生成 6 张主图 + 10 张详情页，结构、材质、场景与包装成套，全英文画面可直接上架。"
+}
+];
+
+/* ================================================================
+   ⑤ 企业级定制版（20 万档）交付细节
+   —— 内容取自 AWB 服务全景蓝图，逐字保留
+   ================================================================ */
+SITE.delivery = [
+{
+  id:"enterprise-custom-delivery", tag:"交付", group:"delivery",
+  title:"AWB 企业级定制版 · 服务全景",
+  desc:"20 万档位的完整交付方案：4 阶段闭环、2 次 FDE 驻场、7 选 4 定制 AI 员工、30 + 30 天落地。",
+  lead:"面向国际站 20W+ 旗舰客户打造的高确定性数字化落地体系。通过 FDE 专家 2 次入企驻场切片 + 专属业务 AI 员工（7 选 4 定制）+ 30 天闭环上线，为企业沉淀 100% 可带走、可复用的数字化资产。",
+  tags:["20W+ 旗舰客户专属","7 选 4 定制","2 次 FDE 驻场","30 + 30 天","100% 资产归属"],
+  blocks:[
+    {metrics:[
+      ["最多 4 位","AI 员工定制：从 7 大专家 / 37 项能力池中选定对应能力"],
+      ["2 次 FDE 驻场","阶段一与阶段三分步入企，扫清断点"],
+      ["30 + 30 天","30 天集中上线（含 2 次驻场）+ 30 天在线答疑"],
+      ["100% 企业资产","策略 / 提示词 / SOP / 看板全部归属客户"]
+    ]},
+    {h:"交付主线：4 阶段端到端闭环", flow:[
+      {n:"01", t:"业务调研与价值锁定", d:"上门驻场切片，明确指标与范围", w:"Week 1"},
+      {n:"02", t:"方案定制与闭环验证", d:"专属策略配置，种子业务员跑通 MVP", w:"Week 1–2"},
+      {n:"03", t:"全量推广与效能爬坡", d:"分层 SOP 培训，组织化日常标配", w:"Week 3–4"},
+      {n:"04", t:"价值复盘与资产交接", d:"北极星 ROI 验收，30 天群内护航", w:"Week 4+"}
+    ]},
+
+    {h:"STEP 01 · 第 1–3 天 · 业务调研与价值锁定", kv:[
+      ["FDE 专家做什么","<b>上门驻场（第一次）</b><br>· 现场真实动作调研：入企观察询盘、跟进与订单实操，抓取流程断点。<br>· 系统与数据摸底：评估客户数据可用性（有 / 无 / 脏），扫清接入障碍。<br>· 目标对齐工作坊：把痛点翻译为可量化的北极星指标（如回复时效压缩至 10 分钟）。<br>· 锁定 7 选 4 范围：敲定交付 AI 专家组合与定制优先级。"],
+      ["客户可以得到什么","<b>实质交付物 · 100% 归属企业</b><br>· 《企业需求说明书》：梳理企业业务现状、系统清单与数据可用性评估。<br>· 《交付范围与 ROI 目标协议》：锁定 7 选 4 范围清单与北极星成效衡量指标。"],
+      ["客户要做什么","<b>极简协同 · 仅需关键配合</b><br>· 指定 1 名项目对接人及业务主管配合访谈。<br>· 提供现有产品资料 / 话术样本与必要系统账号权限。"]
+    ]},
+
+    {h:"STEP 02 · 第 1 周末 – 第 2 周 · 方案定制与闭环验证", kv:[
+      ["FDE 专家做什么","<b>线上定制</b><br>· 定制 4 位 AI 专家方案：配置专属 Agent 策略、私域提示词工程（Prompt）与定时任务。<br>· MVP 部署与联调：完成测试环境接入与知识库联调。<br>· 辅导 1–3 位种子业务员试用：收集异常问题并完成方案版本迭代（V1.0 → V2.0）。<br>· 组织 Demo Day 演示：用真实业务跑通验证「能用、好用」。"],
+      ["客户可以得到什么","· 《AI 专家定制解决方案包》：专属 Agent 策略、专属 Prompt 提示词工程与可用环境。<br>· 《方案验收单与调优记录》：闭环记录种子团队测试数据与打磨优化版本。"],
+      ["客户要做什么","· 指派 1–3 名核心业务员作为种子选手试用。<br>· 日常业务中试跑 AI 建议并提供真实反馈。"]
+    ]},
+
+    {h:"STEP 03 · 第 3–4 周 · 全量推广与效能爬坡", kv:[
+      ["FDE 专家做什么","<b>上门驻场（第二次）+ 线上</b><br>· 业务员分角色实操培训：把「试用」转化为日常标准操作习惯。<br>· 管理层数据看板培训：指导管理者通过业务看板指导经营。<br>· 上线首 3 天重点护航：建立高并发监控与实时答疑，防范流失。<br>· 落后团队定点帮扶：追踪活跃度，对使用滞后团队加强辅导。<br>· 标准化 SOP 正式发布：固化团队日常标准动作。"],
+      ["客户可以得到什么","· 《标准化业务操作 SOP》：面向业务员实操与管理者层落地的标准操作手册。<br>· 《业务数据看板（Dashboard）》：实时监控团队使用活跃度与核心时效达成大屏。"],
+      ["客户要做什么","· 组织全员按培训排期参加并在日常中开启使用。<br>· 管理层通过看板关注团队规范执行情况。"]
+    ]},
+
+    {h:"STEP 04 · 第 4 周起（持续运营）· 价值复盘与资产交接", kv:[
+      ["FDE 专家做什么","<b>结项与护航</b><br>· 商业价值 ROI 终审：比对期初北极星指标，出具结项 ROI 报告。<br>· 企业数字资产完整移交：将配置策略、提示词库、SOP 文档移交企业指定 Owner。<br>· 共建运营期 SLA：从项目制平稳切换为常态运营制。<br>· 开启 30 天线上答疑：专属对接群持续在线答疑，提供精品系列课。"],
+      ["客户可以得到什么","· 《项目结项与 ROI 验收报告》：量化证明工时节约与转化提升的商业价值报告。<br>· 《企业数字资产移交归档包》：策略、提示词资产完全交接 + 30 天答疑护航。"],
+      ["客户要做什么","· 参加结项复盘会，确认 ROI 达成。<br>· 指定内部人员接收资产清单并签字归档。"]
+    ]},
+
+    {h:"AI 数字员工能力矩阵", p:"官方标准 7 位外贸 AI 专家，客户可根据当前痛点或需求自由选配 4 位专家深度定制（37 项为全量能力池）。下方按专家列出全部可选能力。", cards:[
+      {t:"广告专家", tag:"5 项能力", d:"分析广告花费效率，诊断投放问题并给出优化方向", items:[
+        ["广告投入产出分析","对比花费 / 流量 / 询盘表现，输出投产分析报告与预算优化调整建议。"],
+        ["关键词覆盖与低效词诊断","检查关键词覆盖与转化质量，识别无效浪费词并输出优化清单。"],
+        ["P4P 出价与排名表现诊断","结合排名与成本分析投放性价比，输出排名与 P4P 调价策略。"],
+        ["产品 / 地域与创意优化","对比不同产品与国家投放转化率，制定重点推广与创意素材改进方案。"],
+        ["投放异常预警与周期复盘","实时监控消耗异动与转化跌幅，输出周期复盘报告与防损调整计划。"]
+      ]},
+      {t:"市场专家", tag:"5 项能力", d:"发现市场机会，明确竞争方向、产品定位与策略", items:[
+        ["市场趋势与进入研判","研究目标国家 / 行业的需求趋势与壁垒，输出市场优先级与进入策略。"],
+        ["竞品分析与动态监测","对比竞品价格 / 定位 / 营销表现，输出竞品对比报告与竞争应对方案。"],
+        ["蓝海选品与机会验证","结合市场需求与企业制造优势筛选潜力品，输出选品机会分析报告。"],
+        ["差异化定位与卖点提炼","对照买家痛点与竞品短板，提炼高转化差异化卖点与产品营销定位。"],
+        ["重点买家背景研究","挖掘目标买家企业背景与采购线索，输出深度背调报告与开发切入点。"]
+      ]},
+      {t:"店铺管理专家", tag:"5 项能力", d:"管理商品资产与内容，提升店铺与商品表现", items:[
+        ["店铺健康与商品力诊断","巡检店铺基础表现与商品结构，输出商品问题清单与优化优先级。"],
+        ["商品内容与详情页优化","围绕核心卖点与搜索词，优化商品标题、关键词布局与商详文案。"],
+        ["产品图片制作与主体管理","根据展示规范制作主图 / 场景图 / 差异化变体，整理对应产品视觉素材。"],
+        ["商品草稿批量准备与核验","批量整理产品属性与图文草稿，自动核验必填项与防重一致性。"],
+        ["店铺账号与数据基础巡检","检查账号连接 / 权限与数据可用性，定位影响业务接入的异常隐患。"]
+      ]},
+      {t:"业务专家", tag:"6 项能力", d:"接住询盘，判断需求，推进报价与成交", items:[
+        ["智能询盘接待","基于产品知识理解买家诉求，生成多语言回复草稿与追问，支持跨时区值守。"],
+        ["买家研判与商机分级","综合采购需求、时效、信用及沟通表现，输出买家画像与商机评级。"],
+        ["报价分析与报价单生成","结合需求、历史订单及单据比较交易条件，输出报价测算与待确认报价单。"],
+        ["谈判卡点诊断与推进","识别价格 / 信任 / 决策等沟通卡点，制定中英俄话术与谈判预案。"],
+        ["跟进计划与执行提醒","根据客户等级与联系周期智能排序，输出优先名单、日程与超期提醒。"],
+        ["履约 / 回款与售后协同","串联订单 / 物流 / 款项状态，输出履约台账、催款草稿与售后回访任务。"]
+      ]},
+      {t:"运营专家", tag:"6 项能力", d:"持续经营访客、线索与客户池，推动转化与复购", items:[
+        ["客户资产盘点与价值分层","汇总互动 / 采购 / 跟进数据，输出客户资产盘点表与分层运营建议。"],
+        ["旺铺访客转化与弃购挽回","识别加购 / 浏览未成交访客，制定重触点邀请清单与弃购挽回跟进计划。"],
+        ["沉睡客户盘活与流失预警","识别长期未互动或采购下降客户，制定差异化唤醒话术与盘活策略。"],
+        ["复购机会识别与老客维护","根据历史采购周期判断复购时机，输出老客关怀与复购触达清单。"],
+        ["社媒内容运营与效果复盘","拆产品卖点转化为多渠道社媒文案，规划发布排期并复盘调整。"],
+        ["客户运营工作台与数据整理","整理询盘与跟进记录，形成日常运营和团队周会可直接使用的统一台账。"]
+      ]},
+      {t:"经营专家", tag:"5 项能力", d:"帮老板看经营结果、定位转化瓶颈、推动执行", items:[
+        ["经营全景与目标追踪","汇总询盘 / 订单 / 回款数据，输出分角色经营看板与核心目标差距清单。"],
+        ["转化漏斗与增长诊断","分析流量 → 询盘 → 成交全链路表现，定位损耗环节与改善优先级。"],
+        ["经营复盘与行动规划","结合客户与业务员记录归纳成败经验，输出归因复盘与阶段行动计划。"],
+        ["团队接待质检与带教","检查沟通质量与跟进执行，输出质检报告、短板清单及业务带教建议。"],
+        ["绩效方案设计与回溯","结合岗位职责与历史业务数据设计规则，测算激励效果并调整方案。"]
+      ]},
+      {t:"企业知识专家", tag:"5 项能力", d:"梳理产品、流程与谈单经验，沉淀为团队可复用知识库", items:[
+        ["产品知识整理与建库","整理产品参数 / 应用场景与常见疑问，构建结构化品类知识卡与问答库。"],
+        ["业务流程梳理与 SOP 沉淀","梳理接待、跟进与风控流程，沉淀标准化业务操作步骤与检查清单。"],
+        ["谈单话术与常见问答沉淀","提取历史优秀沟通与异议攻防技巧，沉淀可追溯话术库与回复模板。"],
+        ["典型案例与团队经验提炼","从成交与丢单中提炼实战经验，整理为团队带教培训素材与案例库。"],
+        ["知识检索与业务回复辅助","基于企业私域知识库辅助智能检索，提供精准回复草稿与人工确认项。"]
+      ]}
+    ]},
+    {quote:"本次交付重点：FDE 做什么、客户得到什么、协同要求有多极简。7 位专家池中选定 4 位深度定制，其余能力可在后续运营期按需追加。"}
+
+  ]
+}
+];
+
+/* ================================================================
+   ⑤ 上手引导
+   ================================================================ */
+SITE.guides = [
+{
+  id:"start-guide", tag:"上手", group:"guide",
+  title:"5 步开始使用 Accio Work",
+  desc:"下载、登录、选专家、绑店铺、下第一个任务——从零到跑通一个真实场景。",
+  lead:"不建议一上来就研究所有功能。先用一个你每天都在做的真实任务跑通，再逐步扩展。",
+  tags:["下载","登录","绑定店铺","第一个任务"],
+  blocks:[
+    {h:"第一步 · 下载与安装", list:[
+      "官网下载桌面客户端，支持 macOS 12+ 与 Windows 10 64 位",
+      "也可以直接用网页版；置顶窗口、Chrome 插件仅桌面端提供",
+      "建议安装最新版 Chrome 并设为默认浏览器（浏览器自动化依赖它）"
+    ]},
+    {h:"第二步 · 登录", p:"支持邮箱注册，也可用阿里国际站账号登录。如果你已是国际站商家并已开通生意助手，可直接调用对应的专家智能体，无需额外配置。"},
+    {h:"第三步 · 选专家 / 装插件", list:[
+      "左侧「专家」→「市场」，按岗位挑选，或直接进入对话",
+      "「插件」频道安装需要的插件，按提示完成账号授权",
+      "「Plugins → Skills」一键启用技能，按 Agent 职责精简配置"
+    ]},
+    {h:"第四步 · 绑定店铺", list:[
+      "本地安装 Chrome 后，在「我的店铺」或「设置 → 账号管理」新增账号",
+      "点「去登录」，在 Accio 打开的 Chrome 窗口完成登录",
+      "回到客户端点「我已完成登录」，确认状态显示为「已登录」"
+    ]},
+    {h:"第五步 · 下第一个任务", p:"用大白话说清「动作 + 平台 + 店铺 + 范围 + 时间」。例如：「把上周国际站店铺的询盘按国家分类，列出没回复的，做一份 Excel」。第一次跑通了，再考虑加定时任务和团队配置。"},
+    {quote:"第一个任务建议选：你每周都要做一次、耗时 1 小时以上、结果有明确格式的事。这类任务最容易看出智能体是否真的省了时间。"}
+  ]
+}
+];
+</script>
+
+<script>
+/* ================================================================
+   ⑤ 渲染逻辑（一般不需要改动）
+   ================================================================ */
+(function(){
+  "use strict";
+
+  /* ---- 索引全部条目 ---- */
+  var ALL = [].concat(
+    (SITE.features||[]),
+    (SITE.cases||[]),
+    (SITE.delivery||[]),
+    (SITE.guides||[])
+  ).filter(function(it){ return it && it.blocks && it.blocks.length; });
+
+  /* 价格明细页（由 SITE.pricing 自动生成，不用手写） */
+  var P = SITE.pricing;
+  ALL.push({
+    id:"pricing-detail", tag:"价格", group:"pricing",
+    title:"套餐与价格明细",
+    desc:"企业版三档，逐项对照积分、席位与适配规模，并附 20 万定制版的完整交付方案。",
+    lead:"企业版均为年付，按积分总量与子账号席位分档。20 万档为「企业级定制版」，额外包含 2 次 FDE 驻场、4 位 AI 员工定制与 30+30 天落地护航。以下价格为中国区人民币定价。",
+    tags:["企业版","定制交付","加油包"],
+    blocks:[
+      {h:"企业版（年付）", table:{
+        head:["版本","价格","积分","子账号","适合"],
+        rows: P.enterprise.map(function(x){
+          return [x.plan, x.price + " / 年",
+                  x.feats[0][1], x.feats[1][1], x.feats[2][1]];
+        })
+      }},
+      {h:"积分加油包", kv: P.packs.map(function(x){ return [x.credits, x.price]; })},
+      {h:"怎么选", list:[
+        "3–5 人先用入门版：选一个每天都在做的场景跑通，确认产出可用",
+        "业务员普遍上手后升标准版：席位与积分都留有余量，避免中途加购",
+        "全团队铺开、把取数 / 报表 / 跟进整体交给智能体，用企业级定制版",
+        "席位或积分阶段性不够时，先加购加油包，不必整体升级",
+        "20 万企业级定制版：全团队铺开 + 2 次 FDE 驻场 + 4 位 AI 员工定制，按交付方案落地"
+      ]},
+      {p:'企业级定制版的完整交付内容（4 阶段闭环、阶段交付物、7 大专家能力池）见 <a href="#/item/enterprise-custom-delivery" style="color:var(--bronze-text);font-weight:600;border-bottom:1px solid currentColor">交付细节页 →</a>'},
+      {quote:"价格与权益可能调整，下单前请以官网与应用内显示为准。"}
+    ]
+  });
+
+  var MAP = {};
+  ALL.forEach(function(it){ MAP[it.id] = it; });
+
+  var GROUP_LABEL = {feature:"功能", case:"案例", guide:"上手", pricing:"价格", delivery:"交付"};
+  var GROUP_LINK  = {feature:"#features", case:"#cases", guide:"#start", pricing:"#pricing", delivery:"#pricing"};
+
+  /* ---- 卡片 ---- */
+  function card(it, i){
+    var ext = !!it.url;
+    return '<a class="card" href="'+(ext ? it.url : "#/item/"+it.id)+'"'+
+      (ext ? ' target="_blank" rel="noopener"' : '')+'>'+
+      '<div class="card-top"><span class="card-tag">'+it.tag+'</span>'+
+      '<span class="card-idx">'+String(i+1).padStart(2,'0')+'</span></div>'+
+      '<h3>'+it.title+'</h3><p>'+it.desc+'</p>'+
+      '<div class="card-foot"><span class="go">'+(ext ? "在线查看 " : "查看详情 ")+
+      '<span class="card-arrow">'+(ext ? "↗" : "→")+'</span></span>'+
+      '<span style="color:var(--muted);font-size:12px">'+(ext ? "在线演示" : GROUP_LABEL[it.group])+'</span></div></a>';
+  }
+
+  function cards(list){
+    return list.map(card).join("");
+  }
+
+  /* ---- 首页 ---- */
+  function homeHTML(){
+    var st = SITE.stats.map(function(s){
+      return '<div><div class="stat-n">'+s.n+'<small>'+s.unit+'</small></div>'+
+             '<div class="stat-l">'+s.l+'</div></div>';
+    }).join("");
+
+    var pillars = SITE.pillars.map(function(p){
+      return '<div class="pillar"><div class="pillar-n">'+p.n+'</div>'+
+        '<h3>'+p.title+'</h3><p>'+p.p+'</p>'+
+        '<ul>'+p.list.map(function(li){return '<li>'+li+'</li>';}).join("")+'</ul></div>';
+    }).join("");
+
+    var priceCards = P.enterprise.map(function(x){
+      return '<a class="price-card'+(x.hot?" featured":"")+'" href="'+(x.href||"#/item/pricing-detail")+'">'+
+        (x.hot?'<span class="badge-hot">多数团队选择</span>':'')+
+        '<div class="p-plan">'+x.plan+'</div>'+
+        '<div class="p-price">'+x.price+'<small> '+(x.unit||"")+'</small></div>'+
+        '<div class="p-note">'+x.note+'</div>'+
+        '<ul class="p-feat">'+x.feats.map(function(f){
+          return '<li>'+f[0]+'<span>'+f[1]+'</span></li>';
+        }).join("")+'</ul>'+
+        (x.cta ? '<div class="p-cta">'+x.cta+'</div>' : '')+'</a>';
+    }).join("");
+
+    var steps = SITE.steps.map(function(s,i){
+      return '<div class="step"><div class="step-n">'+(i+1)+'</div>'+
+        '<h4>'+s.t+'</h4><p>'+s.d+'</p></div>';
+    }).join("");
+
+    return ''+
+    '<section class="hero"><div class="wrap">'+
+      '<span class="eyebrow"><span class="dot"></span>'+SITE.hero.eyebrow+'</span>'+
+      '<h1 class="hero-title">'+SITE.hero.title+'</h1>'+
+      '<p class="hero-sub">'+SITE.hero.sub+'</p>'+
+      '<div class="hero-actions">'+
+        '<a class="btn btn-primary" href="#/item/start-guide">5 步开始使用 →</a>'+
+        '<a class="btn btn-ghost" href="#features">浏览功能清单</a>'+
+        '<a class="btn btn-ghost" href="#cases">看实战案例</a>'+
+        '<a class="btn btn-ghost" href="https://agenthub.accio-ai.com/" target="_blank" rel="noopener">AgentHub <span style="opacity:.65">↗</span></a>'+
+      '</div>'+
+      '<div class="hero-stats">'+st+'</div>'+
+    '</div></section>'+
+
+    '<section class="block" id="intro"><div class="wrap">'+
+      '<div class="sec-head"><div>'+
+        '<div class="sec-kicker">About</div>'+
+        '<h2 class="sec-title">它不是一个聊天工具，<br>而是一支能交付结果的团队</h2>'+
+      '</div><p class="sec-desc">Accio Work 是面向中小企业的跨境生意工作台。给一条指令，它自己拆解任务、调用工具、读取数据、产出文件——你要做的是判断，而不是搬运。</p></div>'+
+      '<div class="grid g3">'+pillars+'</div>'+
+    '</div></section>'+
+
+    '<section class="block" id="features" style="background:#fff"><div class="wrap">'+
+      '<div class="sec-head"><div>'+
+        '<div class="sec-kicker">Capabilities</div>'+
+        '<h2 class="sec-title">功能版块</h2>'+
+      '</div><p class="sec-desc">从 Agent 本体，到它手上的工具，再到团队治理。每张卡片点进去是完整说明。</p></div>'+
+      '<div class="grid g3">'+cards(SITE.features)+'</div>'+
+    '</div></section>'+
+
+    '<section class="block" id="pricing"><div class="wrap">'+
+      '<div class="sec-head"><div>'+
+        '<div class="sec-kicker">Pricing</div>'+
+        '<h2 class="sec-title">套餐与价格</h2>'+
+      '</div><div><p class="sec-desc" style="margin-bottom:14px">企业版均为年付，按积分总量与子账号席位分档；规模更大时可选定制版。价格为中国区人民币定价。</p>'+
+      '<a class="sec-link" href="#/item/pricing-detail">查看完整对比 →</a></div></div>'+
+      '<div class="price-grid">'+priceCards+'</div>'+
+      '<div class="price-foot">'+
+        '<div><strong>企业级定制版</strong>　20 万 / 年，含 2 次 FDE 专家驻场、4 位 AI 员工定制、30 + 30 天落地护航</div>'+
+        '<a class="sec-link" href="#/item/enterprise-custom-delivery">看交付细节 →</a>'+
+      '</div>'+
+      '<p style="font-size:12.5px;color:var(--muted);margin-top:18px;display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline">'+
+        '<span>积分加油包（企业）</span>'+
+        P.packs.map(function(x){ return '<span style="white-space:nowrap">'+x.credits+' &nbsp;'+x.price+'</span>'; }).join("")+
+        '<span style="color:var(--muted)">价格与权益以官方页面为准</span>'+
+      '</p>'+
+    '</div></section>'+
+
+
+    '<section class="block" id="cases"><div class="wrap">'+
+      '<div class="sec-head"><div>'+
+        '<div class="sec-kicker">Case Studies</div>'+
+        '<h2 class="sec-title">实战案例</h2>'+
+      '</div><p class="sec-desc">以下均为在运行的真实系统，点击卡片在新窗口直接打开在线演示。</p></div>'+
+      '<div class="grid g3">'+cards(SITE.cases)+'</div>'+
+    '</div></section>'+
+
+    '<section class="block" id="start" style="background:#fff"><div class="wrap">'+
+      '<div class="sec-head"><div>'+
+        '<div class="sec-kicker">Getting Started</div>'+
+        '<h2 class="sec-title">五步上手</h2>'+
+      '</div><div><p class="sec-desc" style="margin-bottom:14px">先用一个每天都在做的真实任务跑通，再逐步扩展。</p>'+
+      '<a class="sec-link" href="#/item/start-guide">完整上手说明 →</a></div></div>'+
+      '<div class="steps">'+steps+'</div>'+
+      '<div style="margin-top:44px;display:grid;gap:16px">'+
+        '<div class="price-foot" style="background:var(--dark);border-color:var(--dark);color:#A9AFBA">'+
+          '<div><strong style="color:#F2EFE9">不知道从哪个场景开始？</strong>　建议先做「周报自动化」或「客户台账整理」，一周内能看出效果。</div>'+
+          '<a class="sec-link" href="#cases" style="color:#C9A87C">看案例 →</a>'+
+        '</div>'+
+      '</div>'+
+    '</div></section>';
+  }
+
+  /* ---- 详情页 ---- */
+  function blockHTML(b){
+    var out = "";
+    if(b.h) out += "<h2>"+b.h+"</h2>";
+    if(b.p) out += "<p>"+b.p+"</p>";
+    if(b.list){
+      var arr = Array.isArray(b.list) ? b.list : [b.list];
+      out += "<ul>"+arr.map(function(li){return "<li>"+li+"</li>";}).join("")+"</ul>";
+    }
+    if(b.kv){
+      out += '<div class="kv">'+b.kv.map(function(r){
+        return '<div class="kv-row"><div class="kv-k">'+r[0]+'</div><div class="kv-v">'+r[1]+'</div></div>';
+      }).join("")+"</div>";
+    }
+    if(b.table){
+      out += '<div class="tbl-wrap"><div class="tbl-scroll"><table class="'+(b.table.head.length>=4?"wide":"")+'"><thead><tr>'+
+        b.table.head.map(function(h){return "<th>"+h+"</th>";}).join("")+
+        "</tr></thead><tbody>"+
+        b.table.rows.map(function(r){
+          return "<tr>"+r.map(function(c){return "<td>"+c+"</td>";}).join("")+"</tr>";
+        }).join("")+
+        "</tbody></table></div></div>";
+    }
+    if(b.metrics){
+      out += '<div class="art-metrics">'+b.metrics.map(function(m){
+        return '<div class="m"><b>'+m[0]+'</b><span>'+m[1]+'</span></div>';
+      }).join("")+'</div>';
+    }
+    if(b.flow){
+      out += '<div class="art-flow">'+b.flow.map(function(f){
+        return '<div class="f"><em>'+f.n+'</em><b>'+f.t+'</b><span>'+f.d+'</span>'+
+               (f.w ? '<i>'+f.w+'</i>' : '')+'</div>';
+      }).join("")+'</div>';
+    }
+    if(b.cards){
+      out += '<div class="art-cards">'+b.cards.map(function(c){
+        return '<div class="c"><div class="c-h"><h4>'+c.t+'</h4>'+
+          (c.tag ? '<em>'+c.tag+'</em>' : '')+'</div>'+
+          (c.d ? '<p>'+c.d+'</p>' : '')+
+          (c.items ? '<ul class="cap">'+c.items.map(function(it){
+            return '<li><b>'+it[0]+'</b>'+it[1]+'</li>';
+          }).join("")+'</ul>' : '')+
+          '</div>';
+      }).join("")+'</div>';
+    }
+    if(b.quote) out += "<blockquote>"+b.quote+"</blockquote>";
+    return out;
+  }
+
+  function detailHTML(it){
+    var same = ALL.filter(function(x){ return x.group === it.group; });
+    var idx  = same.indexOf(it);
+    var prev = idx > 0 ? same[idx-1] : null;
+    var nxt  = idx > -1 && idx < same.length-1 ? same[idx+1] : null;
+
+    var nav = '<div class="detail-nav">'+
+      (prev ? '<a href="#/item/'+prev.id+'"><span><span class="lbl">← 上一项</span>'+prev.title+'</span></a>' : '<span></span>')+
+      (nxt  ? '<a href="#/item/'+nxt.id+'" style="text-align:right"><span><span class="lbl">下一项 →</span>'+nxt.title+'</span></a>' : '<span></span>')+
+      '</div>';
+
+    return ''+
+    '<div class="detail">'+
+      '<section class="detail-hero"><div class="wrap">'+
+        '<div class="crumb"><a href="#/">首页</a><span>/</span>'+
+          '<a href="'+(GROUP_LINK[it.group]||"#/")+'">'+
+          (GROUP_LABEL[it.group]||"")+'</a><span>/</span><span>'+it.title+'</span></div>'+
+        '<h1>'+it.title+'</h1>'+
+        '<p class="detail-lead">'+it.lead+'</p>'+
+        '<div class="detail-tags">'+(it.tags||[]).map(function(t){return "<span>"+t+"</span>";}).join("")+'</div>'+
+      '</div></section>'+
+      '<section class="detail-body"><div class="wrap"><div class="article">'+
+        '<a class="back-home" href="#/">← 返回首页版块</a>'+
+        it.blocks.map(blockHTML).join("")+
+        nav+
+      '</div></div></section>'+
+    '</div>';
+  }
+
+  /* ---- 路由 ---- */
+  var app = document.getElementById("app");
+  var savedScroll = 0;
+
+  /* 表格是否可横向滚动：渲染后按实际布局判定，并在窗口尺寸变化时重算 */
+  function markScrollables(){
+    var list = app.querySelectorAll(".tbl-scroll");
+    Array.prototype.forEach.call(list, function(el){
+      var wrap = el.parentNode;
+      if(!wrap || !wrap.classList) return;
+      if(el.scrollWidth > el.clientWidth + 2){ wrap.classList.add("is-scroll"); }
+      else { wrap.classList.remove("is-scroll"); }
+    });
+  }
+
+  function route(){
+    var h = location.hash || "#/";
+    var m = h.match(/^#\/item\/(.+)$/);
+    if(m){
+      var it = MAP[decodeURIComponent(m[1])];
+      if(it){
+        savedScroll = window.scrollY;
+        app.innerHTML = detailHTML(it);
+        document.title = it.title + " · " + SITE.brand;
+        requestAnimationFrame(markScrollables);
+        window.scrollTo(0,0);
+        var nav = document.getElementById("nav");
+        if(nav) nav.classList.remove("open");
+        return;
+      }
+    }
+    app.innerHTML = homeHTML();
+    document.title = SITE.siteName;
+    requestAnimationFrame(markScrollables);
+    if(/^#[a-z]/i.test(h) && h.length > 1){
+      var el = document.querySelector(h);
+      if(el){ setTimeout(function(){ el.scrollIntoView({behavior:"smooth",block:"start"}); }, 30); return; }
+    }
+    requestAnimationFrame(function(){ window.scrollTo(0, savedScroll > 0 ? savedScroll : 0); });
+  }
+
+  /* ---- 页脚 ---- */
+  document.getElementById("footerLinks").innerHTML = SITE.officialLinks.map(function(l){
+    return '<li><a href="'+l[1]+'" target="_blank" rel="noopener">'+l[0]+' ↗</a></li>';
+  }).join("");
+  
+  document.getElementById("copyright").textContent = "© " + new Date().getFullYear() + " " + SITE.siteName + " · 内容仅供参考";
+  document.getElementById("updated").textContent = SITE.updated;
+
+  /* ---- 移动端菜单 ---- */
+  document.getElementById("menuBtn").addEventListener("click", function(){
+    document.getElementById("nav").classList.toggle("open");
+  });
+  document.querySelectorAll('#nav a').forEach(function(a){
+    a.addEventListener("click", function(){ document.getElementById("nav").classList.remove("open"); });
+  });
+
+  window.addEventListener("hashchange", route);
+  window.addEventListener("resize", function(){ requestAnimationFrame(markScrollables); });
+  window.addEventListener("load", function(){ requestAnimationFrame(markScrollables); });
+  route();
+})();
+</script>
+<script>
+(function(){
+  var modal=document.getElementById('qrLightbox');
+  var open=document.getElementById('qrOpen');
+  var close=document.getElementById('qrClose');
+  if(!modal||!open||!close) return;
+  function setOpen(flag){
+    modal.classList.toggle('is-open',flag);
+    modal.setAttribute('aria-hidden',flag?'false':'true');
+    document.body.style.overflow=flag?'hidden':'';
+    if(flag) close.focus(); else open.focus();
+  }
+  open.addEventListener('click',function(){setOpen(true)});
+  close.addEventListener('click',function(){setOpen(false)});
+  modal.addEventListener('click',function(e){if(e.target===modal)setOpen(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal.classList.contains('is-open'))setOpen(false)});
+})();
+</script>
+</body>
+</html>
